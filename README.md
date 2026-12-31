@@ -90,7 +90,7 @@ src/
     tech.ts               # termos destacados em verde (PT-BR e equivalentes EN)
     useDocumentTitle.ts   # sincroniza o título da aba com o idioma ativo
 public/
-  og.png                  # imagem de compartilhamento (1200×630)
+  og-v2.png                  # imagem de compartilhamento (1200×630)
 .github/workflows/deploy.yml
 ```
 
