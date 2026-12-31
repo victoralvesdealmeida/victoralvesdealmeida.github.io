@@ -5,7 +5,7 @@ import { Send } from "lucide-react";
 import { site } from "@/data/site";
 import { useI18n } from "@/i18n/useI18n";
 
-type FormStatus = "idle" | "submitting" | "success" | "error";
+type FormStatus = "idle" | "submitting" | "success" | "error" | "invalid-email";
 
 export default function ContactForm() {
   const { t } = useI18n();
@@ -17,6 +17,12 @@ export default function ContactForm() {
     if (status === "submitting") return;
 
     const form = event.currentTarget;
+    const email = form.elements.namedItem("email") as HTMLInputElement;
+    if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email.value.trim())) {
+      setStatus("invalid-email");
+      email.focus();
+      return;
+    }
     setStatus("submitting");
 
     try {
@@ -36,7 +42,7 @@ export default function ContactForm() {
   }
 
   function handleChange() {
-    if (status === "success" || status === "error") setStatus("idle");
+    if (status === "success" || status === "error" || status === "invalid-email") setStatus("idle");
   }
 
   return (
@@ -72,6 +78,8 @@ export default function ContactForm() {
             name="email"
             autoComplete="email"
             placeholder={copy.formEmailPlaceholder}
+            aria-invalid={status === "invalid-email" || undefined}
+            aria-describedby={status === "invalid-email" ? "contact-form-status" : undefined}
             required
           />
         </label>
@@ -106,19 +114,16 @@ export default function ContactForm() {
           </button>
 
           <p
+            id="contact-form-status"
             className={`contact-form__status${
-              status === "success" ? " is-success" : status === "error" ? " is-error" : ""
+              status === "success" ? " is-success" : status === "error" || status === "invalid-email" ? " is-error" : ""
             }`}
             role="status"
             aria-live="polite"
           >
             {status === "success" && copy.formSuccess}
-            {status === "error" && (
-              <>
-                {copy.formError}{" "}
-                <a href={`mailto:${site.email}`}>{site.email}</a>.
-              </>
-            )}
+            {status === "invalid-email" && copy.formInvalidEmail}
+            {status === "error" && copy.formError}
           </p>
         </div>
       </div>

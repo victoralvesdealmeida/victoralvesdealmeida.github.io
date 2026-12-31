@@ -296,7 +296,8 @@ export const ptUI = {
     formSubmit: "Enviar mensagem",
     formSending: "Enviando...",
     formSuccess: "Mensagem enviada! Respondo pelo e-mail informado.",
-    formError: "Não foi possível enviar agora. Tente novamente ou escreva para",
+    formError: "Não foi possível enviar agora. Tente novamente.",
+    formInvalidEmail: "Informe um e-mail válido, como voce@email.com.",
     formSubject: "Nova mensagem do portfólio",
   },
   footer: {
@@ -614,7 +615,8 @@ export const enUI: UI = {
     formSubmit: "Send message",
     formSending: "Sending...",
     formSuccess: "Message sent! I'll reply to the email you provided.",
-    formError: "Could not send right now. Try again or write to",
+    formError: "Could not send right now. Please try again.",
+    formInvalidEmail: "Enter a valid email address, such as you@email.com.",
     formSubject: "New message from the portfolio",
   },
   footer: {
