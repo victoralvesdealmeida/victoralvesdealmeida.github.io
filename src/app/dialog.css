@@ -1,0 +1,496 @@
+/* ==========================================================================
+   Estudo de caso (modal <dialog>)
+   ========================================================================== */
+
+.case-dialog {
+  width: min(100% - 28px, 1020px);
+  max-width: none;
+  height: min(90dvh, 940px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--card-border);
+  border-radius: 24px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 10px 10px 0 var(--shadow);
+  overflow: hidden;
+}
+
+.case-dialog:not([open]) {
+  display: none;
+}
+
+.case-dialog[open] {
+  animation: dialog-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.case-dialog::backdrop {
+  background: var(--backdrop);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: backdrop-in 0.25s ease both;
+}
+
+.case-dialog__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 100%;
+}
+
+.case-dialog__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--text-on-accent);
+  box-shadow: 3px 3px 0 var(--shadow);
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.case-dialog__close:hover,
+.case-dialog__close:focus-visible {
+  transform: rotate(90deg) scale(1.05);
+  border-color: transparent;
+  background: var(--art-bg);
+  color: var(--art-ink);
+  box-shadow: 3px 3px 0 var(--shadow);
+}
+
+.case-dialog__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* --------------------------------- Topo ----------------------------------- */
+
+.case-dialog__hero {
+  padding: clamp(26px, 4vw, 40px) clamp(20px, 4vw, 44px) 0;
+  background-color: var(--bg-elevated);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.case-dialog__index {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.case-dialog__index span {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 0 2px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-accent);
+  color: var(--text-on-accent);
+  font-weight: 700;
+}
+
+.case-dialog__kicker {
+  margin-top: 12px;
+  color: var(--color-highlight);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.case-dialog__kicker i {
+  margin: 0 4px;
+  font-style: normal;
+  opacity: 0.6;
+}
+
+.case-dialog__title {
+  max-width: 18ch;
+  margin-top: 8px;
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 770;
+  letter-spacing: -0.042em;
+  line-height: 0.98;
+}
+
+.case-dialog__subtitle {
+  max-width: 52ch;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.case-dialog__art {
+  display: grid;
+  place-items: center;
+  margin-top: clamp(20px, 3vw, 28px);
+  padding: clamp(14px, 2.6vw, 26px);
+  border: 2px solid var(--card-border);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--bg-primary);
+  box-shadow: 0 -2px 0 var(--color-accent);
+}
+
+/* ------------------------------- Conteúdo --------------------------------- */
+
+.case-dialog__content {
+  padding: clamp(22px, 3vw, 32px) clamp(20px, 4vw, 44px) clamp(28px, 4vw, 40px);
+}
+
+.case-dialog__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-block: 16px;
+  border-block: 1.5px solid var(--line);
+}
+
+.case-dialog__meta small {
+  display: block;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.case-dialog__meta strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 5px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.status-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--art-on-accent);
+  border-radius: 50%;
+}
+
+.status-dot--done {
+  background: var(--art-status-done);
+}
+
+.status-dot--progress {
+  background: var(--art-status-progress);
+}
+
+.status-dot--evolving {
+  background: var(--art-status-evolving);
+}
+
+.status-dot--lab {
+  background: var(--art-status-lab);
+}
+
+.case-dialog__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.case-dialog__facts > div {
+  padding: 14px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--chip-bg);
+}
+
+.case-dialog__facts strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 27px);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.case-dialog__facts span {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.case-dialog__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 38px);
+  margin-top: 28px;
+}
+
+.case-dialog__cols h3 {
+  padding-left: 10px;
+  border-left: 3px solid var(--color-accent);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.case-dialog__cols p {
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  line-height: 1.72;
+}
+
+.case-dialog__cols ul {
+  margin-top: 12px;
+}
+
+.case-dialog__cols li {
+  position: relative;
+  padding-left: 22px;
+  margin-top: 9px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.case-dialog__cols li::before {
+  content: "";
+  position: absolute;
+  top: 0.42em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: rotate(45deg);
+}
+
+.case-dialog__cols--lists li::before {
+  border-color: var(--color-highlight);
+  background: var(--color-highlight);
+}
+
+.case-dialog__note {
+  margin-top: 24px;
+  padding: 10px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.case-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.case-dialog__local {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.case-dialog__local i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* ------------------------- Navegação entre projetos ----------------------- */
+
+.case-dialog__nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-shrink: 0;
+  border-top: 2px solid var(--card-border);
+  background: var(--bg-elevated);
+}
+
+.case-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px clamp(16px, 3vw, 28px);
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.case-nav-btn:hover,
+.case-nav-btn:focus-visible {
+  background: var(--chip-bg);
+  color: var(--color-highlight);
+  box-shadow: inset 0 0 22px var(--glow-highlight-soft);
+}
+
+.case-nav-btn + .case-nav-btn {
+  border-left: 1.5px solid var(--card-border);
+}
+
+.case-nav-btn--next {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.case-nav-btn span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.case-nav-btn--next span {
+  align-items: flex-end;
+}
+
+.case-nav-btn small {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.case-nav-btn:hover small,
+.case-nav-btn:focus-visible small {
+  color: var(--color-highlight);
+}
+
+.case-nav-btn b {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* -------------------------------- Responsivo ------------------------------ */
+
+@media (max-width: 720px) {
+  .case-dialog {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .case-dialog__close {
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .case-dialog__meta {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .case-dialog__cols {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .case-dialog__facts {
+    gap: 8px;
+  }
+
+  .case-dialog__facts > div {
+    padding: 11px 12px;
+  }
+
+  .case-dialog__facts strong {
+    font-size: 18px;
+  }
+
+  .case-nav-btn {
+    padding: 11px 14px;
+    gap: 8px;
+  }
+
+  .case-nav-btn b {
+    font-size: 12px;
+    max-width: 34vw;
+  }
+}

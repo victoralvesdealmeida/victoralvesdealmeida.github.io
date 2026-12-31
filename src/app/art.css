@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Prévias ilustradas dos projetos — base, ETL e pre-leetcode-js
+   As prévias usam container queries (cqw) para escalar em cartões e no modal.
+   Os tokens --art-* mantêm as mini-UIs coerentes nos dois temas.
+   ========================================================================== */
+
+.project-art {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.art {
+  position: relative;
+  width: 100%;
+  font-family: var(--font-mono);
+}
+
+/* ------------------------------ Pipeline ETL ------------------------------ */
+
+.art-etl {
+  max-width: 760px;
+  margin-inline: auto;
+  padding: clamp(13px, 4cqw, 26px);
+  border: 1.5px solid var(--art-card-border);
+  border-radius: 16px;
+  background: linear-gradient(165deg, var(--art-surface) 0%, var(--art-well) 100%);
+  color: var(--art-ink);
+  box-shadow: 0 12px 28px var(--art-shadow);
+  overflow: hidden;
+}
+
+.art-etl__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.art-etl__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: clamp(10px, 2.2cqw, 13px);
+  white-space: nowrap;
+}
+
+.art-etl__brand strong {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.art-etl__pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--art-accent);
+  box-shadow: 0 0 0 3px var(--art-accent-ring);
+  animation: art-pulse 1.8s ease-in-out infinite;
+}
+
+.art-etl__ver {
+  padding: 1px 5px;
+  border: 1px solid var(--art-line-strong);
+  border-radius: 4px;
+  color: var(--art-muted);
+  font-size: 0.78em;
+}
+
+.art-etl__pipeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(7px, 1.55cqw, 9.5px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.art-etl__pipeline span {
+  padding: 2px 6px;
+  border: 1px solid var(--art-line-strong);
+  border-radius: 5px;
+}
+
+.art-etl__pipeline span:nth-of-type(1) {
+  border-color: var(--art-highlight);
+  background: var(--art-highlight-wash);
+  color: var(--art-highlight);
+}
+
+.art-etl__pipeline span:nth-of-type(2) {
+  border-color: var(--art-line-strong);
+  background: var(--art-chip);
+  color: var(--art-ink-2);
+}
+
+.art-etl__pipeline span:nth-of-type(3) {
+  border-color: var(--art-accent);
+  background: var(--art-accent-wash);
+  color: var(--art-accent);
+}
+
+.art-etl__pipeline i {
+  color: var(--art-muted);
+  font-style: normal;
+}
+
+.art-etl__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.6cqw, 10px);
+  margin-top: clamp(10px, 2.6cqw, 16px);
+}
+
+.art-etl__metrics > div {
+  padding: clamp(7px, 1.8cqw, 11px) clamp(8px, 2cqw, 12px);
+  border: 1px solid var(--art-line);
+  border-radius: 9px;
+  background: var(--art-chip);
+}
+
+.art-etl__metrics small {
+  display: block;
+  color: var(--art-muted);
+  font-size: clamp(6.5px, 1.42cqw, 8.5px);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+.art-etl__metrics strong {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-display);
+  font-size: clamp(17px, 4.4cqw, 28px);
+  font-weight: 770;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.art-etl__metrics > div:nth-child(2) strong {
+  color: var(--art-accent);
+}
+
+.art-etl__metrics > div:nth-child(3) strong {
+  color: var(--art-highlight);
+}
+
+.art-etl__chart {
+  margin-top: clamp(8px, 2.2cqw, 12px);
+  padding: clamp(8px, 2.2cqw, 13px) clamp(9px, 2.4cqw, 14px) clamp(6px, 1.6cqw, 10px);
+  border: 1px solid var(--art-line);
+  border-radius: 12px;
+  background: var(--art-deep);
+}
+
+.art-etl__chart-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--art-muted);
+  font-size: clamp(6.5px, 1.5cqw, 9px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.art-etl__bars {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(5px, 1.9cqw, 14px);
+  height: clamp(92px, 25cqw, 156px);
+}
+
+.art-etl__col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.art-etl__val {
+  color: var(--art-ink-2);
+  font-size: clamp(7px, 1.5cqw, 9px);
+  line-height: 1;
+}
+
+.art-etl__track {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: clamp(22px, 6cqw, 38px);
+}
+
+.art-etl__bar {
+  display: block;
+  width: 100%;
+  min-height: 4px;
+  border-radius: 5px 5px 2px 2px;
+  transform-origin: bottom;
+  animation: art-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.art-etl__bar--secondary {
+  background: var(--art-secondary);
+}
+
+.art-etl__bar--mid {
+  background: var(--art-secondary-ink);
+}
+
+.art-etl__bar--highlight {
+  background: var(--art-highlight);
+}
+
+.art-etl__bar--accent {
+  background: var(--art-accent);
+}
+
+/* Barra em destaque: anel sólido, sem glow estático */
+.art-etl__bar.is-hot {
+  box-shadow: 0 0 0 2px var(--art-accent-ring);
+}
+
+.art-etl__name {
+  color: var(--art-muted);
+  font-size: clamp(7px, 1.5cqw, 9px);
+  line-height: 1;
+}
+
+.art-etl__log {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: clamp(8px, 2.2cqw, 12px);
+  padding: clamp(6px, 1.5cqw, 9px) clamp(8px, 2cqw, 12px);
+  border: 1px solid var(--art-line);
+  border-radius: 9px;
+  background: var(--art-deep);
+  color: var(--art-muted);
+  font-size: clamp(7px, 1.5cqw, 9px);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.art-etl__ok {
+  color: var(--art-accent);
+}
+
+.art-etl__log b {
+  color: var(--art-ink);
+  font-weight: 700;
+}
+
+.art-etl__dim {
+  color: var(--art-secondary);
+}
+
+.art-etl__log-end {
+  margin-left: auto;
+  color: var(--art-accent);
+  font-weight: 600;
+}
+
+/* ----------------------------- pre-leetcode-js ---------------------------- */
+
+.art-code {
+  border: 1.5px solid var(--art-card-border);
+  border-radius: 16px;
+  background: var(--art-well);
+  color: var(--art-ink);
+  box-shadow: 0 12px 28px var(--art-shadow);
+  overflow: hidden;
+}
+
+.art-code__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(7px, 1.7cqw, 10px) clamp(10px, 2.4cqw, 14px);
+  border-bottom: 1px solid var(--art-line);
+  background: var(--art-surface);
+}
+
+.art-dots {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 5px;
+}
+
+.art-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--art-secondary);
+}
+
+.art-dots i:nth-child(2) {
+  background: var(--art-accent);
+}
+
+.art-dots i:nth-child(3) {
+  background: var(--art-highlight);
+}
+
+.art-code__file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--art-ink-2);
+  font-size: clamp(8.5px, 1.9cqw, 11.5px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.art-code__file .js {
+  flex-shrink: 0;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--art-accent);
+  color: var(--art-on-accent);
+  font-size: 0.82em;
+  font-style: normal;
+  font-weight: 800;
+}
+
+.art-code__badge {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--art-muted);
+  font-size: clamp(7.5px, 1.65cqw, 10px);
+  white-space: nowrap;
+}
+
+.art-code__badge b {
+  color: var(--art-accent);
+  font-weight: 700;
+}
+
+.art-code__editor {
+  margin: 0;
+  padding: clamp(10px, 2.3cqw, 16px) clamp(11px, 2.6cqw, 18px);
+  background: transparent;
+  color: var(--art-ink);
+  font-family: var(--font-mono);
+  font-size: clamp(9px, 2.05cqw, 13px);
+  line-height: 1.7;
+  white-space: pre;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.art-code__editor::-webkit-scrollbar {
+  display: none;
+}
+
+.art-code__editor code {
+  font-family: inherit;
+}
+
+.art-code__line {
+  display: block;
+  min-height: 1.7em;
+}
+
+.c-kw {
+  color: var(--art-accent);
+}
+
+.c-fn {
+  color: var(--art-highlight);
+}
+
+.c-var {
+  color: var(--art-ink);
+}
+
+.c-p {
+  color: var(--art-muted);
+}
+
+.c-str {
+  color: var(--art-secondary-ink);
+}
+
+.c-cm {
+  color: var(--art-muted);
+  font-style: italic;
+}
+
+.art-code__tests {
+  padding: clamp(9px, 2cqw, 13px) clamp(11px, 2.6cqw, 16px);
+  border-top: 1px solid var(--art-line);
+  background: var(--art-deep);
+  color: var(--art-muted);
+  font-size: clamp(7.5px, 1.75cqw, 10.5px);
+}
+
+.art-code__test {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.7;
+}
+
+.art-code__test + .art-code__test {
+  margin-top: 2px;
+}
+
+.art-code__test .pass,
+.art-code__summary .pass {
+  color: var(--art-accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.art-code__test b {
+  margin-left: auto;
+  padding-left: 8px;
+  color: var(--art-ink);
+  font-weight: 600;
+}
+
+.art-code__summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--art-line);
+  line-height: 1.6;
+}
+
+.art-code__summary b {
+  color: var(--art-ink);
+}
+
+.art-code__ccn {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--art-accent);
+  color: var(--art-on-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ------------------------ Container queries das artes --------------------- */
+
+@container (max-width: 420px) {
+  .art-etl__pipeline i {
+    display: none;
+  }
+}
+
+@container (max-width: 350px) {
+  .art-etl__pipeline {
+    display: none;
+  }
+
+  .art-etl__log-end {
+    display: none;
+  }
+
+  .art-etl__metrics strong {
+    font-size: 15px;
+  }
+
+  .art-etl__metrics small {
+    letter-spacing: 0.03em;
+  }
+
+  .art-code__badge {
+    display: none;
+  }
+}
+
+@container (max-width: 300px) {
+  .art-etl__metrics {
+    gap: 4px;
+  }
+
+  .art-etl__metrics > div {
+    padding: 6px;
+  }
+
+  .art-etl__metrics strong {
+    font-size: 13.5px;
+  }
+
+  .art-code__test span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@keyframes art-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes art-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
