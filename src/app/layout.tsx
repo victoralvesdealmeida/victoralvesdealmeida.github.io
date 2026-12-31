@@ -20,7 +20,7 @@ const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 const origin = new URL(rawSiteUrl).origin;
 // Funciona tanto em usuario.github.io quanto em usuario.github.io/nome-do-repo.
 const siteUrl = `${origin}${basePath}`;
-const ogImageUrl = `${siteUrl}/og-v2.png`;
+const ogImageUrl = `${siteUrl}/og-v3.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
