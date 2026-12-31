@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { getProjects, type Project, type ProjectId } from "@/data/projects";
 import { useI18n } from "@/i18n/useI18n";
+import { useEtlGpuData } from "@/lib/useEtlGpuData";
 import CaseStudyDialog from "./CaseStudyDialog";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
@@ -10,6 +11,7 @@ import SectionHead from "./SectionHead";
 
 export default function ProjectsSection() {
   const { locale, t } = useI18n();
+  const { data: etl, status: etlStatus } = useEtlGpuData();
   const copy = t.projects;
   const list = getProjects(locale);
   const featured = list.find((project) => project.featured) ?? list[0];
@@ -36,7 +38,7 @@ export default function ProjectsSection() {
         </Reveal>
 
         <Reveal className="projects__featured" delay={80}>
-          <ProjectCard project={featured} onOpen={() => setActiveId(featured.id)} />
+          <ProjectCard project={featured} etl={featured.id === "etl-gpus" ? etl : null} etlStatus={etlStatus} onOpen={() => setActiveId(featured.id)} />
         </Reveal>
 
         <div className="projects__grid">
@@ -48,6 +50,8 @@ export default function ProjectsSection() {
             >
               <ProjectCard
                 project={project}
+                etl={project.id === "etl-gpus" ? etl : null}
+                etlStatus={etlStatus}
                 reverse={Boolean(project.wide)}
                 onOpen={() => setActiveId(project.id)}
               />
@@ -65,6 +69,7 @@ export default function ProjectsSection() {
 
       <CaseStudyDialog
         project={activeProject}
+        etl={etl}
         onClose={() => setActiveId(null)}
         onNavigate={(id) => setActiveId(id)}
       />

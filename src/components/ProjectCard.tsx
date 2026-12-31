@@ -3,17 +3,22 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { useI18n } from "@/i18n/useI18n";
+import { ETL_API_DOCS, getEtlFacts, type EtlGpuData } from "@/lib/etlGpuApi";
 import ProjectArt from "./ProjectArt";
 
 interface ProjectCardProps {
   project: Project;
   onOpen: () => void;
   reverse?: boolean;
+  etl?: EtlGpuData | null;
+  etlStatus?: "loading" | "online" | "fallback";
 }
 
-export default function ProjectCard({ project, onOpen, reverse = false }: ProjectCardProps) {
-  const { t } = useI18n();
+export default function ProjectCard({ project, onOpen, reverse = false, etl = null, etlStatus = "loading" }: ProjectCardProps) {
+  const { t, locale } = useI18n();
   const copy = t.projects.card;
+  const isEtl = project.id === "etl-gpus";
+  const facts = isEtl ? getEtlFacts(project.facts, etl, locale) : project.facts;
   const isWide = Boolean(project.featured || project.wide);
   const isFeatured = Boolean(project.featured);
 
@@ -21,6 +26,7 @@ export default function ProjectCard({ project, onOpen, reverse = false }: Projec
     "project-card",
     isWide ? "project-card--wide" : "",
     isFeatured ? "project-card--featured" : "",
+    isEtl && etl ? "is-api-live" : "",
     reverse ? "project-card--reverse" : "",
   ]
     .filter(Boolean)
@@ -29,7 +35,7 @@ export default function ProjectCard({ project, onOpen, reverse = false }: Projec
   return (
     <article className={classes}>
       <div className="project-card__media">
-        <ProjectArt id={project.id} />
+        <ProjectArt id={project.id} etl={isEtl ? etl : null} />
       </div>
 
       <div className="project-card__body">
@@ -46,12 +52,23 @@ export default function ProjectCard({ project, onOpen, reverse = false }: Projec
 
         {isWide ? (
           <div className="project-card__facts" aria-label={copy.factsAria}>
-            {project.facts.map((fact) => (
+            {facts.map((fact) => (
               <div key={fact.label}>
                 <strong>{fact.value}</strong>
                 <span>{fact.label}</span>
               </div>
             ))}
+          </div>
+        ) : null}
+
+        {isEtl ? (
+          <div className="project-card__api">
+            <a className="btn btn--ghost project-card__api-link" href={ETL_API_DOCS} target="_blank" rel="noopener noreferrer">
+              {t.projects.etl.swagger} <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <span className={`etl-api-status${etlStatus === "online" ? "" : " is-reference"}`} role="status">
+              {etlStatus === "online" ? t.projects.etl.online : etlStatus === "loading" ? t.projects.etl.loading : t.projects.etl.fallback}
+            </span>
           </div>
         ) : null}
 

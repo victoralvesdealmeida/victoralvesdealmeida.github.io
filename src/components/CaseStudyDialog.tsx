@@ -4,21 +4,25 @@ import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { getProjectIndex, getProjects, type Project } from "@/data/projects";
 import { useI18n } from "@/i18n/useI18n";
+import { ETL_API_DOCS, formatEtlNumber, formatEtlPrice, getEtlFacts, type EtlGpuData } from "@/lib/etlGpuApi";
 import ProjectArt from "./ProjectArt";
 
 interface CaseStudyDialogProps {
   project: Project | null;
   onClose: () => void;
   onNavigate: (id: Project["id"]) => void;
+  etl: EtlGpuData | null;
 }
 
-export default function CaseStudyDialog({ project, onClose, onNavigate }: CaseStudyDialogProps) {
+export default function CaseStudyDialog({ project, onClose, onNavigate, etl }: CaseStudyDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { locale, t } = useI18n();
   const copy = t.projects.dialog;
   const list = getProjects(locale);
   const isOpen = project !== null;
+  const projectEtl = project?.id === "etl-gpus" ? etl : null;
+  const facts = project ? (project.id === "etl-gpus" ? getEtlFacts(project.facts, projectEtl, locale) : project.facts) : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -122,7 +126,7 @@ export default function CaseStudyDialog({ project, onClose, onNavigate }: CaseSt
               <p className="case-dialog__subtitle">{project.subtitle}</p>
 
               <div className="case-dialog__art">
-                <ProjectArt id={project.id} />
+                <ProjectArt id={project.id} etl={projectEtl} />
               </div>
             </div>
 
@@ -151,13 +155,42 @@ export default function CaseStudyDialog({ project, onClose, onNavigate }: CaseSt
               </div>
 
               <div className="case-dialog__facts">
-                {project.facts.map((fact) => (
+                {facts.map((fact) => (
                   <div key={fact.label}>
                     <strong>{fact.value}</strong>
                     <span>{fact.label}</span>
                   </div>
                 ))}
               </div>
+
+              {projectEtl ? (
+                <section className="case-dialog__gpu-data">
+                  <span className="etl-api-status" role="status">{t.projects.etl.online}</span>
+                  <h3>{t.projects.etl.gpuList}</h3>
+                  <div className="case-dialog__gpu-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">{t.projects.etl.model}</th>
+                          <th scope="col">{t.projects.etl.vram}</th>
+                          <th scope="col">{t.projects.etl.price}</th>
+                          <th scope="col">{t.projects.etl.benchmark}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {projectEtl.gpus.map((gpu, index) => (
+                          <tr key={`${gpu.modelo}-${index}`}>
+                            <th scope="row">{gpu.modelo}</th>
+                            <td>{formatEtlNumber(gpu.vram_gb, locale)} GB</td>
+                            <td>{formatEtlPrice(gpu.preco, locale)}</td>
+                            <td>{formatEtlNumber(gpu.benchmark, locale)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ) : null}
 
               <div className="case-dialog__cols">
                 <section>
@@ -192,6 +225,11 @@ export default function CaseStudyDialog({ project, onClose, onNavigate }: CaseSt
               {project.note ? <p className="case-dialog__note">{project.note}</p> : null}
 
               <div className="case-dialog__actions">
+                {project.id === "etl-gpus" ? (
+                  <a className="btn btn--primary" href={ETL_API_DOCS} target="_blank" rel="noopener noreferrer">
+                    {t.projects.etl.swagger} <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
+                ) : null}
                 {project.links.map((link) => (
                   <a
                     key={link.href}

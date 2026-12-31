@@ -1,9 +1,11 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { ProjectId } from "@/data/projects";
 import type { ArtCopy } from "@/i18n/art";
+import type { Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/useI18n";
+import { formatEtlNumber, formatEtlPrice, type EtlGpuData } from "@/lib/etlGpuApi";
 
-type ArtProps = { copy: ArtCopy };
+type ArtProps = { copy: ArtCopy; etl?: EtlGpuData | null; locale?: Locale };
 
 /* -------------------------------------------------------------------------- */
 /*                              Pipeline ETL (01)                             */
@@ -18,7 +20,17 @@ const etlBars = [
   { name: "4090", value: 250, tone: "accent", hot: true },
 ] as const;
 
-function EtlArt({ copy }: ArtProps) {
+function EtlArt({ copy, etl, locale = "pt" }: ArtProps) {
+  const bars = etl
+    ? [...etl.gpus].sort((a, b) => a.benchmark - b.benchmark).slice(-6).map((gpu, index, all) => ({
+        name: gpu.modelo.replace(/^(RTX|GTX)\s+/i, ""),
+        value: gpu.benchmark,
+        tone: index === all.length - 1 ? "accent" : index < 2 ? "secondary" : "highlight",
+        hot: index === all.length - 1,
+      }))
+    : etlBars;
+  const maxBenchmark = Math.max(1, ...bars.map((bar) => bar.value));
+
   return (
     <div className="art art-etl">
       <div className="art-etl__top">
@@ -39,15 +51,15 @@ function EtlArt({ copy }: ArtProps) {
       <div className="art-etl__metrics">
         <div>
           <small>{copy.etl.gpusAnalyzed}</small>
-          <strong>6</strong>
+          <strong>{etl ? formatEtlNumber(etl.metrics.total_gpus, locale, 0) : "6"}</strong>
         </div>
         <div>
           <small>{copy.etl.averagePrice}</small>
-          <strong>{copy.etl.averagePriceValue}</strong>
+          <strong>{etl ? formatEtlPrice(etl.metrics.preco_medio, locale, 0) : copy.etl.averagePriceValue}</strong>
         </div>
         <div>
           <small>{copy.etl.averageBenchmark}</small>
-          <strong>{copy.etl.averageBenchmarkValue}</strong>
+          <strong>{etl ? formatEtlNumber(etl.metrics.benchmark_medio, locale) : copy.etl.averageBenchmarkValue}</strong>
         </div>
       </div>
 
@@ -57,7 +69,7 @@ function EtlArt({ copy }: ArtProps) {
           <span>{copy.etl.chartSubtitle}</span>
         </div>
         <div className="art-etl__bars">
-          {etlBars.map((bar, index) => (
+          {bars.map((bar, index) => (
             <div className="art-etl__col" key={bar.name}>
               <span className="art-etl__val">{bar.value}</span>
               <div className="art-etl__track">
@@ -65,7 +77,7 @@ function EtlArt({ copy }: ArtProps) {
                   className={`art-etl__bar art-etl__bar--${bar.tone} ${bar.hot ? "is-hot" : ""}`}
                   style={
                     {
-                      height: `${(bar.value / 250) * 100}%`,
+                      height: `${(bar.value / maxBenchmark) * 100}%`,
                       animationDelay: `${index * 90}ms`,
                     } as CSSProperties
                   }
@@ -662,12 +674,12 @@ const artById: Record<ProjectId, (props: ArtProps) => ReactNode> = {
   "mentor-ia": MentorArt,
 };
 
-export default function ProjectArt({ id }: { id: ProjectId }) {
-  const { t } = useI18n();
+export default function ProjectArt({ id, etl }: { id: ProjectId; etl?: EtlGpuData | null }) {
+  const { t, locale } = useI18n();
   const Art = artById[id];
   return (
-    <div className={`project-art project-art--${id}`} aria-hidden="true">
-      <Art copy={t.art} />
+    <div className={`project-art project-art--${id}${etl ? " is-live" : ""}`} aria-hidden="true">
+      <Art copy={t.art} etl={etl} locale={locale} />
     </div>
   );
 }
