@@ -435,18 +435,8 @@
     font-size: 11px;
   }
 
-  .mobile-menu__footer a {
-    color: var(--text-primary);
-    font-size: 12px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    transition: color 0.2s ease, text-shadow 0.2s ease;
-  }
-
-  .mobile-menu__footer a:hover,
-  .mobile-menu__footer a:focus-visible {
-    color: var(--color-highlight);
-    text-shadow: 0 0 12px var(--glow-highlight);
+  .mobile-menu__footer p {
+    margin: 0;
   }
 }
 

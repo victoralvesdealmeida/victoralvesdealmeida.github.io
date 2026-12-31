@@ -304,7 +304,7 @@ export const ptUI = {
     desc: "Desenvolvo aplicações com foco em backend, dados e interfaces web. Formação em Segurança da Informação pela Fatec Ourinhos.",
     navAria: "Links do rodapé",
     backToTop: "Voltar ao topo",
-    rights: "© 2026 Victor Alves de Almeida.",
+    rights: "© 2025–2027 Victor Alves de Almeida.",
     built: "Site feito com Next.js, TypeScript e CSS puro.",
   },
   notFound: {
@@ -623,7 +623,7 @@ export const enUI: UI = {
     desc: "I build applications focused on backend, data and web interfaces. Degree in Information Security from Fatec Ourinhos.",
     navAria: "Footer links",
     backToTop: "Back to top",
-    rights: "© 2026 Victor Alves de Almeida.",
+    rights: "© 2025–2027 Victor Alves de Almeida.",
     built: "Built with Next.js, TypeScript and pure CSS.",
   },
   notFound: {

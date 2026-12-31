@@ -142,7 +142,7 @@ export default function Header() {
             </ul>
           </nav>
           <div className="mobile-menu__footer">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <p>{t.footer.rights}</p>
           </div>
         </div>
       ) : null}
