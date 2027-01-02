@@ -26,9 +26,12 @@ O projeto usa Next.js com exportação estática e é publicado no GitHub Pages.
 ## Recursos
 
 - Navegação responsiva entre Início, Projetos, Sobre, Stack, Bio e Contato.
+- Hero com acesso rápido aos projetos, **GitHub** e **LinkedIn**.
 - Dez cartões de estudos de caso com detalhes em janelas de diálogo e navegação entre projetos.
+- Quatro projetos integrados a **APIs FastAPI + Swagger** hospedadas no Render, com status ao vivo (`API Online • Ao vivo` / `Conectando à API…` / `Dados de referência`), botões diretos para `/docs` e tabelas em tempo real dentro dos estudos de caso.
 - Prévia de terminal e ilustrações de projetos feitas com CSS e SVG.
-- Preferências de idioma e tema salvas no navegador com `localStorage`.
+- Seção **Agora no radar** destacando estudos em JavaScript, TypeScript, Java, Python (Flask e FastAPI), APIs e ferramentas de IA.
+- Preferências de idioma (PT-BR / EN) e tema (escuro / claro) salvas no navegador com `localStorage`, com animação deslizante nos toggles.
 - Formulário de contato integrado ao Formspree e links para GitHub, LinkedIn e Lattes.
 - Metadados Open Graph e Twitter com imagem de compartilhamento de 1200 × 630.
 - Foco visível, navegação por teclado e respeito à preferência de movimento reduzido.
@@ -39,26 +42,28 @@ O projeto usa Next.js com exportação estática e é publicado no GitHub Pages.
 | --- | --- |
 | Aplicação | Next.js 16, React 19 e TypeScript 5 |
 | Interface | CSS, SVG e Lucide React |
+| APIs & Swagger | FastAPI, Uvicorn e Render (Swagger UI em `/docs`) |
 | Tipografia | Bricolage Grotesque, Instrument Sans e JetBrains Mono via Fontsource |
+| Ambiente & IA | Orca (Agent IDE), Antigravity, OpenCode, Codex e DeepSeek |
 | Verificação | ESLint e TypeScript |
 | Publicação | GitHub Actions e GitHub Pages |
 
 ## Projetos e estudos
 
-Os links levam aos materiais de origem. Os cartões combinam projetos, exercícios e documentos de estudo.
+Os links levam aos materiais de origem. Os cartões combinam projetos, exercícios e documentos de estudo. Quatro projetos contam com API interativa no Swagger publicada no Render (no plano gratuito pode haver alguns segundos de inicialização na primeira requisição).
 
-| Estudo | Conteúdo |
-| --- | --- |
-| [Pipeline ETL — GPUs NVIDIA](https://github.com/victoralvesdealmeida/Desafio-DIO-Crie-Seu-Proprio-Pipeline-de-ETL) | Pipeline em Python para transformar dados de GPUs e gerar relatórios. |
-| [Microsserviços Java com Docker](https://github.com/victoralvesdealmeida/Desafio-DIO-Microsservicos-Java-com-Docker) | Estudo de descoberta de serviços, gateway e APIs com Spring Boot. O repositório reúne arquivos de configuração e Compose e requer organização e ajustes para execução. |
-| [Dashboard de Vendas — Xbox](https://github.com/victoralvesdealmeida/Desafio-DIO-Criando-um-Dashboard-de-Vendas-do-Xbox-com-Excel) | Planilha de análise de vendas e assinaturas no Excel. |
-| [Pré-LeetCode](https://github.com/victoralvesdealmeida/pre-leetcode-js) | Trilha de algoritmos e estruturas de dados. O repositório atualmente documenta a versão em TypeScript. |
-| [Gestão de Funcionários](https://github.com/victoralvesdealmeida/Desafio-DIO-SISTEMA-DE-GESTAO-DE-FUNCIONARIOS-POO) | Exercício de orientação a objetos em Java com cálculo de folha. |
-| [Simulador de API](https://github.com/victoralvesdealmeida/Desafio-DIO-SimuladorAPI.java) | Simulador em Java para estudar padrões de projeto no terminal. |
-| [Redução de Custos com AWS](https://github.com/victoralvesdealmeida/Desafio-DIO-Reducao-dos-Custos-em-Farmacias-com-AWS) | Relatório de estudo sobre EC2, S3 e Cost Explorer. O documento credita a realização a Geovanna Gulia Bressani. |
-| [TypeScript Essencial](https://github.com/victoralvesdealmeida/typescript-essencial) | Primeiros estudos de tipagem e execução com Bun. |
-| [Atividades de Programação](https://github.com/victoralvesdealmeida/Atividades-de-Programacao)<br>[Operadores](https://github.com/victoralvesdealmeida/Atividade-DIO-Operadores-Litros-por-KM-) | Exercícios de lógica em JavaScript, Python e HTML e uma calculadora de custo de viagem. |
-| [Mentor de Aprendizado](https://github.com/victoralvesdealmeida/Instrucoes-Para-IA-PROMPT-Para-Instrucoes-Para-IA-Avaliador-e-Mentor-de-Aprendizagem) | Modelo de prompt para orientar exercícios e revisão de respostas com IA. |
+| Estudo | Conteúdo | API / Swagger |
+| --- | --- | --- |
+| [Pipeline ETL — GPUs NVIDIA](https://github.com/victoralvesdealmeida/Desafio-DIO-Crie-Seu-Proprio-Pipeline-de-ETL) | Pipeline em Python para transformar dados de GPUs e gerar relatórios, com API FastAPI integrada ao portfólio. | [Swagger](https://desafio-dio-crie-seu-proprio-pipeline-de.onrender.com/docs) |
+| [Microsserviços Java com Docker](https://github.com/victoralvesdealmeida/Desafio-DIO-Microsservicos-Java-com-Docker) | Estudo de descoberta de serviços, gateway e APIs com Spring Boot (requer ajustes nos arquivos Docker/Compose originais). Possui API FastAPI que espelha os controllers REST em memória. | [Swagger](https://api-microsservicos-java.onrender.com/docs) |
+| [Dashboard de Vendas — Xbox](https://github.com/victoralvesdealmeida/Desafio-DIO-Criando-um-Dashboard-de-Vendas-do-Xbox-com-Excel) | Planilha de análise de vendas e assinaturas no Excel. | — |
+| [Pré-LeetCode](https://github.com/victoralvesdealmeida/pre-leetcode-js) | Trilha de algoritmos e estruturas de dados. O repositório atualmente documenta a versão em TypeScript. | — |
+| [Gestão de Funcionários](https://github.com/victoralvesdealmeida/Desafio-DIO-SISTEMA-DE-GESTAO-DE-FUNCIONARIOS-POO) | Exercício de orientação a objetos em Java com cálculo de folha, acompanhado de API FastAPI para cadastro e folha de pagamento. | [Swagger](https://api-gestao-funcionarios.onrender.com/docs) |
+| [Simulador de API](https://github.com/victoralvesdealmeida/Desafio-DIO-SimuladorAPI.java) | Simulador em Java com seis padrões de projeto, acompanhado de API FastAPI com histórico de Observer e trilha de validação. | [Swagger](https://api-simulador-design-patterns.onrender.com/docs) |
+| [Redução de Custos com AWS](https://github.com/victoralvesdealmeida/Desafio-DIO-Reducao-dos-Custos-em-Farmacias-com-AWS) | Relatório de estudo sobre EC2, S3 e Cost Explorer. O documento credita a realização a Geovanna Gulia Bressani. | — |
+| [TypeScript Essencial](https://github.com/victoralvesdealmeida/typescript-essencial) | Primeiros estudos de tipagem e execução com Bun. | — |
+| [Atividades de Programação](https://github.com/victoralvesdealmeida/Atividades-de-Programacao)<br>[Operadores](https://github.com/victoralvesdealmeida/Atividade-DIO-Operadores-Litros-por-KM-) | Exercícios de lógica em JavaScript, Python e HTML e uma calculadora de custo de viagem. | — |
+| [Mentor de Aprendizado](https://github.com/victoralvesdealmeida/Instrucoes-Para-IA-PROMPT-Para-Instrucoes-Para-IA-Avaliador-e-Mentor-de-Aprendizagem) | Modelo de prompt para orientar exercícios e revisão de respostas com IA. | — |
 
 > O cartão de Pré-LeetCode no site ainda usa a descrição em JavaScript. O README do repositório vinculado já apresenta a trilha em TypeScript.
 
@@ -106,7 +111,7 @@ src/
   components/    Navegação, terminal, cartões, diálogos e formulário
   data/          Dados do perfil e estudos de caso em português e inglês
   i18n/          Traduções e estado de idioma
-  lib/           Caminhos de assets, destaques e título da página
+  lib/           Caminhos de assets, clientes/hooks das APIs no Render, destaques e título da página
 public/          Imagens de compartilhamento
 .github/workflows/  Publicação no GitHub Pages
 ```
