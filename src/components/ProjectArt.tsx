@@ -466,50 +466,7 @@ function PatternsArt({ copy }: ArtProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                         Redução de Custos AWS (07)                         */
-/* -------------------------------------------------------------------------- */
-
-const awsBase = [
-  { num: "01", name: "Amazon EC2" },
-  { num: "02", name: "Amazon S3" },
-  { num: "03", name: "AWS Cost Explorer" },
-] as const;
-
-function AwsArt({ copy }: ArtProps) {
-  return (
-    <div className="art art-aws">
-      <div className="art-aws__head">
-        <div>
-          <span className="art-aws__kicker">{copy.aws.kicker}</span>
-          <h4>Abstergo Industries</h4>
-        </div>
-        <span className="art-aws__date">{copy.aws.date}</span>
-      </div>
-
-      <div className="art-aws__steps">
-        {awsBase.map((step, index) => (
-          <div className="art-aws__step" key={step.num}>
-            <span className="art-aws__num">{step.num}</span>
-            <div className="art-aws__step-info">
-              <strong>{step.name}</strong>
-              <small>{copy.aws.steps[index]?.detail}</small>
-            </div>
-            <span className="art-aws__tag">{copy.aws.steps[index]?.tag}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="art-aws__foot">
-        <span>{copy.aws.services}</span>
-        <span>{copy.aws.stages}</span>
-        <span className="art-aws__save">{copy.aws.savings}</span>
-      </div>
-    </div>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
-/*                          TypeScript Essencial (08)                         */
+/*                          TypeScript Essencial (07)                         */
 /* -------------------------------------------------------------------------- */
 
 function TsArt({ copy }: ArtProps) {
@@ -578,7 +535,7 @@ function TsArt({ copy }: ArtProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                        Atividades de Programação (09)                      */
+/*                        Atividades de Programação (08)                      */
 /* -------------------------------------------------------------------------- */
 
 const atividadesFolders = [
@@ -620,7 +577,7 @@ function AtividadesArt({ copy }: ArtProps) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*                           Mentor de Aprendizado (10)                       */
+/*                           Mentor de Aprendizado (09)                       */
 /* -------------------------------------------------------------------------- */
 
 function MentorArt({ copy }: ArtProps) {
@@ -668,7 +625,6 @@ const artById: Record<ProjectId, (props: ArtProps) => ReactNode> = {
   "pre-leetcode-js": PreLeetcodeArt,
   "gestao-funcionarios": FolhaArt,
   "simulador-api": PatternsArt,
-  "reducao-custos-aws": AwsArt,
   "typescript-essencial": TsArt,
   "atividades-programacao": AtividadesArt,
   "mentor-ia": MentorArt,

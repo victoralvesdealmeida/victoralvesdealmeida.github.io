@@ -61,7 +61,7 @@ export const ptUI = {
     focusSub:
       "• Arquitetura: Integração e desenvolvimento de APIs\n• IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity\n• Agent IDE: Orca",
     stats: [
-      { value: "10", label: "projetos selecionados" },
+      { value: "9", label: "projetos selecionados" },
       { value: "50", label: "exercícios estruturados" },
       { value: "04", label: "linguagens no radar" },
       { value: "100%", label: "front-end estático" },
@@ -415,7 +415,7 @@ export const enUI: UI = {
     focusSub:
       "• Architecture: API integration and development\n• AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity\n• Agent IDE: Orca",
     stats: [
-      { value: "10", label: "selected projects" },
+      { value: "9", label: "selected projects" },
       { value: "50", label: "structured exercises" },
       { value: "04", label: "languages on the radar" },
       { value: "100%", label: "static front-end" },

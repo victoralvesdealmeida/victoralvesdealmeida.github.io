@@ -8,7 +8,6 @@ export type ProjectId =
   | "pre-leetcode-js"
   | "gestao-funcionarios"
   | "simulador-api"
-  | "reducao-custos-aws"
   | "typescript-essencial"
   | "atividades-programacao"
   | "mentor-ia";
@@ -297,48 +296,8 @@ export const projects: Project[] = [
     note: "Estudo de padrões de projeto concentrado em um único arquivo Java, executado pelo terminal.",
   },
   {
-    id: "reducao-custos-aws",
-    index: "07",
-    title: "Redução de Custos com AWS",
-    subtitle: "Relatório de estudo com EC2, S3 e Cost Explorer",
-    category: "Cloud & Custos",
-    year: "2025",
-    status: "Concluído",
-    statusTone: "done",
-    summary:
-      "Relatório de estudo do desafio da DIO com três serviços AWS: Amazon EC2, Amazon S3 e AWS Cost Explorer. A proposta mostra como usá-los para reduzir custos operacionais em uma empresa fictícia.",
-    context:
-      "O exercício da DIO pedia escolher três serviços AWS, justificar cada escolha e organizar uma proposta de redução de custos em etapas. Sem provisionar infraestrutura real, o entregável era um relatório técnico com problema, justificativa e resultado esperado.",
-    approach:
-      "A partir da empresa fictícia Abstergo Industries, o relatório descreve o problema de custos e três frentes: ajuste da capacidade computacional com EC2, armazenamento e backup de baixo custo com S3 e acompanhamento de gastos com o Cost Explorer. No fim entram o resultado esperado, a conclusão e os anexos.",
-    highlights: [
-      "Amazon EC2 para ajustar a capacidade computacional sob demanda",
-      "Amazon S3 para armazenamento e backup com menor custo",
-      "AWS Cost Explorer para acompanhar gastos e evitar desperdício",
-      "Texto organizado em introdução, descrição do projeto, conclusão e anexos",
-    ],
-    learnings: [
-      "Ligar cada serviço de nuvem a um problema de negócio",
-      "Avaliar custo e capacidade sob demanda antes de escolher o serviço",
-      "Comunicar uma proposta técnica em formato de relatório",
-    ],
-    facts: [
-      { value: "EC2", label: "computação sob demanda" },
-      { value: "S3", label: "armazenamento e backup" },
-      { value: "Cost Explorer", label: "monitoramento de custos" },
-    ],
-    stack: ["AWS", "EC2", "S3", "Cost Explorer", "Cloud", "Relatório"],
-    links: [
-      {
-        label: "Ver repositório no GitHub",
-        href: `${github}/Desafio-DIO-Reducao-dos-Custos-em-Farmacias-com-AWS`,
-      },
-    ],
-    note: "O repositório guarda apenas o relatório em texto do desafio DIO. O próprio documento credita a realização a Geovanna Gulia Bressani; não há código nem provisionamento real de infraestrutura.",
-  },
-  {
     id: "typescript-essencial",
-    index: "08",
+    index: "07",
     title: "TypeScript Essencial",
     subtitle: "Primeiros tipos, variáveis e checagem com Bun",
     category: "Estudos & Fundamentos",
@@ -378,7 +337,7 @@ export const projects: Project[] = [
   },
   {
     id: "atividades-programacao",
-    index: "09",
+    index: "08",
     title: "Atividades de Programação",
     subtitle: "Exercícios de lógica em JavaScript, Python e HTML",
     category: "Estudos & Fundamentos",
@@ -422,7 +381,7 @@ export const projects: Project[] = [
   },
   {
     id: "mentor-ia",
-    index: "10",
+    index: "09",
     title: "Mentor de Aprendizado",
     subtitle: "Um prompt para usar a IA como tutor",
     category: "Prompts & IA",

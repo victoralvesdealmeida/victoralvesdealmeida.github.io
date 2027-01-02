@@ -27,7 +27,7 @@ O projeto usa Next.js com exportação estática e é publicado no GitHub Pages.
 
 - Navegação responsiva entre Início, Projetos, Sobre, Stack, Bio e Contato.
 - Hero com acesso rápido aos projetos, **GitHub** e **LinkedIn**.
-- Dez cartões de estudos de caso com detalhes em janelas de diálogo e navegação entre projetos.
+- Nove cartões de estudos de caso com detalhes em janelas de diálogo e navegação entre projetos.
 - Quatro projetos integrados a **APIs FastAPI + Swagger** hospedadas no Render, com status ao vivo (`API Online • Ao vivo` / `Conectando à API…` / `Dados de referência`), botões diretos para `/docs` e tabelas em tempo real dentro dos estudos de caso.
 - Prévia de terminal e ilustrações de projetos feitas com CSS e SVG.
 - Seção **Agora no radar** destacando estudos em JavaScript, TypeScript, Java, Python (Flask e FastAPI), APIs e ferramentas de IA.
@@ -60,7 +60,6 @@ Os links levam aos materiais de origem. Os cartões combinam projetos, exercíci
 | [Pré-LeetCode](https://github.com/victoralvesdealmeida/pre-leetcode-js) | Trilha de algoritmos e estruturas de dados. O repositório atualmente documenta a versão em TypeScript. | — |
 | [Gestão de Funcionários](https://github.com/victoralvesdealmeida/Desafio-DIO-SISTEMA-DE-GESTAO-DE-FUNCIONARIOS-POO) | Exercício de orientação a objetos em Java com cálculo de folha, acompanhado de API FastAPI para cadastro e folha de pagamento. | [Swagger](https://api-gestao-funcionarios.onrender.com/docs) |
 | [Simulador de API](https://github.com/victoralvesdealmeida/Desafio-DIO-SimuladorAPI.java) | Simulador em Java com seis padrões de projeto, acompanhado de API FastAPI com histórico de Observer e trilha de validação. | [Swagger](https://api-simulador-design-patterns.onrender.com/docs) |
-| [Redução de Custos com AWS](https://github.com/victoralvesdealmeida/Desafio-DIO-Reducao-dos-Custos-em-Farmacias-com-AWS) | Relatório de estudo sobre EC2, S3 e Cost Explorer. O documento credita a realização a Geovanna Gulia Bressani. | — |
 | [TypeScript Essencial](https://github.com/victoralvesdealmeida/typescript-essencial) | Primeiros estudos de tipagem e execução com Bun. | — |
 | [Atividades de Programação](https://github.com/victoralvesdealmeida/Atividades-de-Programacao)<br>[Operadores](https://github.com/victoralvesdealmeida/Atividade-DIO-Operadores-Litros-por-KM-) | Exercícios de lógica em JavaScript, Python e HTML e uma calculadora de custo de viagem. | — |
 | [Mentor de Aprendizado](https://github.com/victoralvesdealmeida/Instrucoes-Para-IA-PROMPT-Para-Instrucoes-Para-IA-Avaliador-e-Mentor-de-Aprendizagem) | Modelo de prompt para orientar exercícios e revisão de respostas com IA. | — |

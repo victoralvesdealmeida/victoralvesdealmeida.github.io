@@ -1,6 +1,6 @@
 /* ==========================================================================
    Prévias ilustradas — projetos do GitHub
-   Microsserviços, Dashboard Xbox, folha POO, Design Patterns, AWS,
+   Microsserviços, Dashboard Xbox, folha POO, Design Patterns,
    TypeScript, Atividades de Programação e Mentor de Aprendizado.
    ========================================================================== */
 
@@ -763,167 +763,6 @@
   color: var(--art-secondary-ink);
 }
 
-/* --------------------------- Redução de Custos AWS ------------------------- */
-
-.art-aws {
-  max-width: 580px;
-  margin-inline: auto;
-  padding: clamp(11px, 2.8cqw, 18px);
-  border: 1.5px solid var(--art-card-border);
-  border-radius: 16px;
-  background: linear-gradient(
-    160deg,
-    var(--art-elevated) 0%,
-    var(--art-surface) 55%,
-    var(--art-well) 100%
-  );
-  color: var(--art-ink);
-  box-shadow: 0 12px 28px var(--art-shadow);
-  overflow: hidden;
-}
-
-.art-aws__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: clamp(8px, 2cqw, 12px);
-  border-bottom: 1px solid var(--art-line);
-}
-
-.art-aws__kicker {
-  display: block;
-  color: var(--art-highlight);
-  font-size: clamp(6.2px, 1.45cqw, 8.5px);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
-}
-
-.art-aws__head h4 {
-  margin-top: 3px;
-  font-family: var(--font-display);
-  font-size: clamp(15px, 3.5cqw, 22px);
-  font-weight: 780;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-}
-
-.art-aws__date {
-  flex-shrink: 0;
-  padding: 2px 7px;
-  border: 1px solid var(--art-line-strong);
-  border-radius: 5px;
-  color: var(--art-muted);
-  font-size: clamp(6.2px, 1.4cqw, 8.5px);
-  white-space: nowrap;
-}
-
-.art-aws__steps {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(5px, 1.4cqw, 8px);
-  margin-top: clamp(9px, 2.2cqw, 13px);
-}
-
-.art-aws__step {
-  display: flex;
-  align-items: center;
-  gap: clamp(7px, 1.8cqw, 11px);
-  padding: clamp(6px, 1.6cqw, 10px) clamp(8px, 1.9cqw, 12px);
-  border: 1px solid var(--art-line);
-  border-radius: 10px;
-  background: var(--art-chip);
-}
-
-.art-aws__num {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: clamp(22px, 5cqw, 30px);
-  aspect-ratio: 1;
-  border: 1px solid var(--art-highlight);
-  border-radius: 8px;
-  background: var(--art-highlight-wash);
-  color: var(--art-highlight);
-  font-size: clamp(7.2px, 1.55cqw, 9.5px);
-  font-weight: 800;
-}
-
-.art-aws__step:nth-child(2) .art-aws__num {
-  border-color: var(--art-accent);
-  background: var(--art-accent-wash);
-  color: var(--art-accent);
-}
-
-.art-aws__step:nth-child(3) .art-aws__num {
-  border-color: var(--art-secondary-ink);
-  background: var(--art-secondary-wash);
-  color: var(--art-secondary-ink);
-}
-
-.art-aws__step-info {
-  min-width: 0;
-}
-
-.art-aws__step-info strong {
-  display: block;
-  font-size: clamp(8.2px, 1.85cqw, 11px);
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.art-aws__step-info small {
-  display: block;
-  margin-top: 2px;
-  overflow: hidden;
-  color: var(--art-muted);
-  font-size: clamp(6.2px, 1.35cqw, 8.5px);
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.art-aws__tag {
-  flex-shrink: 0;
-  margin-left: auto;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--art-deep);
-  color: var(--art-muted);
-  font-size: clamp(5.8px, 1.25cqw, 8px);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.art-aws__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px 6px;
-  margin-top: clamp(9px, 2cqw, 12px);
-  color: var(--art-muted);
-  font-size: clamp(6.2px, 1.35cqw, 8.5px);
-}
-
-.art-aws__foot span {
-  padding: 2px 6px;
-  border: 1px dashed var(--art-line-strong);
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.art-aws__foot .art-aws__save {
-  margin-left: auto;
-  border: 0;
-  border-radius: 4px;
-  background: var(--art-accent);
-  color: var(--art-on-accent);
-  font-weight: 800;
-}
-
 /* --------------------------- TypeScript Essencial -------------------------- */
 
 .art-ts {
@@ -1382,10 +1221,6 @@
     display: none;
   }
 
-  .art-aws__tag {
-    display: none;
-  }
-
   .art-xbox__chart-head span:last-child {
     display: none;
   }
@@ -1414,10 +1249,6 @@
 
   .art-mentor__rule span {
     display: none;
-  }
-
-  .art-aws__save {
-    margin-left: 0 !important;
   }
 }
 

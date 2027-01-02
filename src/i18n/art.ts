@@ -59,18 +59,6 @@ export const ptArt = {
     statusValue: "Em andamento",
     log: "[LOG] Projeto consultado: Apollo",
   },
-  aws: {
-    kicker: "RELATÓRIO · CLOUD",
-    date: "24/12/2025",
-    steps: [
-      { detail: "capacidade computacional sob demanda", tag: "otimização" },
-      { detail: "backup e armazenamento de baixo custo", tag: "storage" },
-      { detail: "monitoramento e controle de gastos", tag: "finops" },
-    ],
-    services: "3 serviços",
-    stages: "3 etapas",
-    savings: "↓ custos operacionais",
-  },
   ts: {
     comment: "// tipos explícitos desde a primeira aula",
     varLanguage: "linguagem",
@@ -168,18 +156,6 @@ export const enArt: ArtCopy = {
     status: "Status:",
     statusValue: "In progress",
     log: "[LOG] Project queried: Apollo",
-  },
-  aws: {
-    kicker: "REPORT · CLOUD",
-    date: "12/24/2025",
-    steps: [
-      { detail: "on-demand compute capacity", tag: "optimization" },
-      { detail: "low-cost storage and backup", tag: "storage" },
-      { detail: "spending monitoring and control", tag: "finops" },
-    ],
-    services: "3 services",
-    stages: "3 steps",
-    savings: "↓ operating costs",
   },
   ts: {
     comment: "// explicit types from the very first class",

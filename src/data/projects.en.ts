@@ -250,48 +250,8 @@ export const projectsEn: Project[] = [
     note: "Design pattern study concentrated in a single Java file, run from the terminal.",
   },
   {
-    id: "reducao-custos-aws",
-    index: "07",
-    title: "Cost Reduction with AWS",
-    subtitle: "Study report with EC2, S3 and Cost Explorer",
-    category: "Cloud & Costs",
-    year: "2025",
-    status: "Completed",
-    statusTone: "done",
-    summary:
-      "Study report for the DIO challenge covering three AWS services: Amazon EC2, Amazon S3 and AWS Cost Explorer. The proposal shows how to use them to reduce operating costs at a fictional company.",
-    context:
-      "The DIO exercise asked for three AWS services, a justification for each choice and a cost-reduction proposal organized in steps. With no real infrastructure to provision, the deliverable was a technical report covering the problem, reasoning and expected result.",
-    approach:
-      "Starting from the fictional company Abstergo Industries, the report describes the cost problem and three fronts: compute capacity adjustment with EC2, low-cost storage and backup with S3, and spending monitoring with Cost Explorer. Expected results, conclusion and attachments close the document.",
-    highlights: [
-      "Amazon EC2 to adjust compute capacity on demand",
-      "Amazon S3 for lower-cost storage and backup",
-      "AWS Cost Explorer to track spending and avoid waste",
-      "Text organized into introduction, project description, conclusion and attachments",
-    ],
-    learnings: [
-      "Linking each cloud service to a business problem",
-      "Evaluating cost and on-demand capacity before choosing a service",
-      "Communicating a technical proposal in report format",
-    ],
-    facts: [
-      { value: "EC2", label: "on-demand compute" },
-      { value: "S3", label: "storage and backup" },
-      { value: "Cost Explorer", label: "cost monitoring" },
-    ],
-    stack: ["AWS", "EC2", "S3", "Cost Explorer", "Cloud", "Report"],
-    links: [
-      {
-        label: "View repository on GitHub",
-        href: `${github}/Desafio-DIO-Reducao-dos-Custos-em-Farmacias-com-AWS`,
-      },
-    ],
-    note: "The repository only holds the text report for the DIO challenge. The document itself credits Geovanna Gulia Bressani as the author; there is no code or real infrastructure provisioning.",
-  },
-  {
     id: "typescript-essencial",
-    index: "08",
+    index: "07",
     title: "TypeScript Essentials",
     subtitle: "First types, variables and checking with Bun",
     category: "Studies & Fundamentals",
@@ -331,7 +291,7 @@ export const projectsEn: Project[] = [
   },
   {
     id: "atividades-programacao",
-    index: "09",
+    index: "08",
     title: "Programming Activities",
     subtitle: "Logic exercises in JavaScript, Python and HTML",
     category: "Studies & Fundamentals",
@@ -375,7 +335,7 @@ export const projectsEn: Project[] = [
   },
   {
     id: "mentor-ia",
-    index: "10",
+    index: "09",
     title: "Learning Mentor",
     subtitle: "A prompt to use AI as a tutor",
     category: "Prompts & AI",
