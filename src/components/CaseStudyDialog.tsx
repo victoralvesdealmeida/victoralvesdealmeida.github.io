@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 import { getProjectIndex, getProjects, type Project } from "@/data/projects";
 import { useI18n } from "@/i18n/useI18n";
-import { ETL_API_DOCS, formatEtlNumber, formatEtlPrice, getEtlFacts, type EtlGpuData } from "@/lib/etlGpuApi";
+import { formatEtlNumber, formatEtlPrice, getEtlFacts, type EtlGpuData } from "@/lib/etlGpuApi";
+import { getPayrollFacts, getProjectApiDocs, type ExtraApisData } from "@/lib/projectApis";
 import ProjectArt from "./ProjectArt";
 
 interface CaseStudyDialogProps {
@@ -12,17 +13,29 @@ interface CaseStudyDialogProps {
   onClose: () => void;
   onNavigate: (id: Project["id"]) => void;
   etl: EtlGpuData | null;
+  extraApis: ExtraApisData;
 }
 
-export default function CaseStudyDialog({ project, onClose, onNavigate, etl }: CaseStudyDialogProps) {
+export default function CaseStudyDialog({ project, onClose, onNavigate, etl, extraApis }: CaseStudyDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const { locale, t } = useI18n();
   const copy = t.projects.dialog;
+  const tables = t.projects.apiTables;
   const list = getProjects(locale);
   const isOpen = project !== null;
   const projectEtl = project?.id === "etl-gpus" ? etl : null;
-  const facts = project ? (project.id === "etl-gpus" ? getEtlFacts(project.facts, projectEtl, locale) : project.facts) : [];
+  const projectServices = project?.id === "microservicos-java" ? extraApis.microservicos.data : null;
+  const projectPayroll = project?.id === "gestao-funcionarios" ? extraApis.funcionarios.data : null;
+  const projectPatterns = project?.id === "simulador-api" ? extraApis.simulador.data : null;
+  const apiDocsUrl = project ? getProjectApiDocs(project.id) : null;
+  const facts = project
+    ? project.id === "etl-gpus"
+      ? getEtlFacts(project.facts, projectEtl, locale)
+      : project.id === "gestao-funcionarios"
+        ? getPayrollFacts(project.facts, projectPayroll, locale)
+        : project.facts
+    : [];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -192,6 +205,91 @@ export default function CaseStudyDialog({ project, onClose, onNavigate, etl }: C
                 </section>
               ) : null}
 
+              {projectServices ? (
+                <section className="case-dialog__gpu-data">
+                  <span className="etl-api-status" role="status">{t.projects.etl.online}</span>
+                  <h3>{tables.servicesTitle}</h3>
+                  <div className="case-dialog__gpu-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">{tables.service}</th>
+                          <th scope="col">{tables.tech}</th>
+                          <th scope="col">{tables.port}</th>
+                          <th scope="col">{tables.status}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {projectServices.services.map((service) => (
+                          <tr key={service.name}>
+                            <th scope="row">{service.name}</th>
+                            <td>{service.tech}</td>
+                            <td>{service.port}</td>
+                            <td>{service.status}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ) : null}
+
+              {projectPayroll ? (
+                <section className="case-dialog__gpu-data">
+                  <span className="etl-api-status" role="status">{t.projects.etl.online}</span>
+                  <h3>{tables.payrollTitle}</h3>
+                  <div className="case-dialog__gpu-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">{tables.employee}</th>
+                          <th scope="col">{tables.role}</th>
+                          <th scope="col">{tables.bonus}</th>
+                          <th scope="col">{tables.finalSalary}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {projectPayroll.detalhes.map((item) => (
+                          <tr key={item.id}>
+                            <th scope="row">{item.nome}</th>
+                            <td>{item.cargo}</td>
+                            <td>{formatEtlPrice(item.bonus, locale)}</td>
+                            <td>{formatEtlPrice(item.salario_calculado, locale)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ) : null}
+
+              {projectPatterns ? (
+                <section className="case-dialog__gpu-data">
+                  <span className="etl-api-status" role="status">{t.projects.etl.online}</span>
+                  <h3>{tables.patternsTitle}</h3>
+                  <div className="case-dialog__gpu-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">{tables.pattern}</th>
+                          <th scope="col">{tables.className}</th>
+                          <th scope="col">{tables.description}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {projectPatterns.patterns.map((pattern) => (
+                          <tr key={pattern.pattern}>
+                            <th scope="row">{pattern.pattern}</th>
+                            <td>{pattern.className}</td>
+                            <td>{pattern.role}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              ) : null}
+
               <div className="case-dialog__cols">
                 <section>
                   <h3>{copy.challenge}</h3>
@@ -225,8 +323,8 @@ export default function CaseStudyDialog({ project, onClose, onNavigate, etl }: C
               {project.note ? <p className="case-dialog__note">{project.note}</p> : null}
 
               <div className="case-dialog__actions">
-                {project.id === "etl-gpus" ? (
-                  <a className="btn btn--primary" href={ETL_API_DOCS} target="_blank" rel="noopener noreferrer">
+                {apiDocsUrl ? (
+                  <a className="btn btn--primary" href={apiDocsUrl} target="_blank" rel="noopener noreferrer">
                     {t.projects.etl.swagger} <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 ) : null}

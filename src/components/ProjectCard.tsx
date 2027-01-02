@@ -3,7 +3,8 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { useI18n } from "@/i18n/useI18n";
-import { ETL_API_DOCS, getEtlFacts, type EtlGpuData } from "@/lib/etlGpuApi";
+import { getEtlFacts, type EtlGpuData } from "@/lib/etlGpuApi";
+import { getProjectApiDocs, type ApiStatus } from "@/lib/projectApis";
 import ProjectArt from "./ProjectArt";
 
 interface ProjectCardProps {
@@ -11,13 +12,14 @@ interface ProjectCardProps {
   onOpen: () => void;
   reverse?: boolean;
   etl?: EtlGpuData | null;
-  etlStatus?: "loading" | "online" | "fallback";
+  apiStatus?: ApiStatus;
 }
 
-export default function ProjectCard({ project, onOpen, reverse = false, etl = null, etlStatus = "loading" }: ProjectCardProps) {
+export default function ProjectCard({ project, onOpen, reverse = false, etl = null, apiStatus = "loading" }: ProjectCardProps) {
   const { t, locale } = useI18n();
   const copy = t.projects.card;
   const isEtl = project.id === "etl-gpus";
+  const apiDocsUrl = getProjectApiDocs(project.id);
   const facts = isEtl ? getEtlFacts(project.facts, etl, locale) : project.facts;
   const isWide = Boolean(project.featured || project.wide);
   const isFeatured = Boolean(project.featured);
@@ -61,13 +63,13 @@ export default function ProjectCard({ project, onOpen, reverse = false, etl = nu
           </div>
         ) : null}
 
-        {isEtl ? (
+        {apiDocsUrl ? (
           <div className="project-card__api">
-            <a className="btn btn--ghost project-card__api-link" href={ETL_API_DOCS} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn--ghost project-card__api-link" href={apiDocsUrl} target="_blank" rel="noopener noreferrer">
               {t.projects.etl.swagger} <ArrowUpRight size={16} aria-hidden="true" />
             </a>
-            <span className={`etl-api-status${etlStatus === "online" ? "" : " is-reference"}`} role="status">
-              {etlStatus === "online" ? t.projects.etl.online : etlStatus === "loading" ? t.projects.etl.loading : t.projects.etl.fallback}
+            <span className={`etl-api-status${apiStatus === "online" ? "" : " is-reference"}`} role="status">
+              {apiStatus === "online" ? t.projects.etl.online : apiStatus === "loading" ? t.projects.etl.loading : t.projects.etl.fallback}
             </span>
           </div>
         ) : null}

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { getProjects, type Project, type ProjectId } from "@/data/projects";
 import { useI18n } from "@/i18n/useI18n";
+import { getProjectApiStatus } from "@/lib/projectApis";
 import { useEtlGpuData } from "@/lib/useEtlGpuData";
+import { useProjectApisData } from "@/lib/useProjectApisData";
 import CaseStudyDialog from "./CaseStudyDialog";
 import ProjectCard from "./ProjectCard";
 import Reveal from "./Reveal";
@@ -12,6 +14,7 @@ import SectionHead from "./SectionHead";
 export default function ProjectsSection() {
   const { locale, t } = useI18n();
   const { data: etl, status: etlStatus } = useEtlGpuData();
+  const extraApis = useProjectApisData();
   const copy = t.projects;
   const list = getProjects(locale);
   const featured = list.find((project) => project.featured) ?? list[0];
@@ -38,7 +41,12 @@ export default function ProjectsSection() {
         </Reveal>
 
         <Reveal className="projects__featured" delay={80}>
-          <ProjectCard project={featured} etl={featured.id === "etl-gpus" ? etl : null} etlStatus={etlStatus} onOpen={() => setActiveId(featured.id)} />
+          <ProjectCard
+            project={featured}
+            etl={featured.id === "etl-gpus" ? etl : null}
+            apiStatus={getProjectApiStatus(featured.id, etlStatus, extraApis)}
+            onOpen={() => setActiveId(featured.id)}
+          />
         </Reveal>
 
         <div className="projects__grid">
@@ -51,7 +59,7 @@ export default function ProjectsSection() {
               <ProjectCard
                 project={project}
                 etl={project.id === "etl-gpus" ? etl : null}
-                etlStatus={etlStatus}
+                apiStatus={getProjectApiStatus(project.id, etlStatus, extraApis)}
                 reverse={Boolean(project.wide)}
                 onOpen={() => setActiveId(project.id)}
               />
@@ -70,6 +78,7 @@ export default function ProjectsSection() {
       <CaseStudyDialog
         project={activeProject}
         etl={etl}
+        extraApis={extraApis}
         onClose={() => setActiveId(null)}
         onNavigate={(id) => setActiveId(id)}
       />
