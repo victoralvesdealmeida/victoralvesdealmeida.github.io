@@ -216,7 +216,12 @@ export const ptUI = {
       {
         label: "Explorando",
         title: "APIs com Python",
-        text: "Flask, Django e FastAPI em exercícios e desafios de curso.",
+        text: "Flask e FastAPI em exercícios e desafios de curso.",
+      },
+      {
+        label: "Linguagem",
+        title: "JavaScript e TypeScript",
+        text: "Fundamentos de JS com métodos de array e callbacks, além de tipagem estática e checagem estrita com TypeScript.",
       },
     ],
   },
@@ -563,7 +568,12 @@ export const enUI: UI = {
       {
         label: "Exploring",
         title: "APIs with Python",
-        text: "Flask, Django and FastAPI in exercises and course challenges.",
+        text: "Flask and FastAPI in exercises and course challenges.",
+      },
+      {
+        label: "Language",
+        title: "JavaScript and TypeScript",
+        text: "JS fundamentals with array methods and callbacks, alongside static typing and strict checking with TypeScript.",
       },
     ],
   },

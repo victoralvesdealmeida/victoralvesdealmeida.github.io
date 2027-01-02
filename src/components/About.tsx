@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowUpRight, Cpu, FileText, FlaskConical, TestTube2 } from "lucide-react";
+import { ArrowUpRight, Code2, Cpu, FileText, FlaskConical, TestTube2 } from "lucide-react";
 import { site } from "@/data/site";
 import { useI18n } from "@/i18n/useI18n";
 import Reveal from "./Reveal";
 
-const nowIcons = [Cpu, FlaskConical, FileText];
+const nowIcons = [Cpu, FlaskConical, FileText, Code2];
 
 export default function About() {
   const { t } = useI18n();
