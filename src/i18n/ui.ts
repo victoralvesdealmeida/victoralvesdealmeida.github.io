@@ -39,9 +39,9 @@ export const ptUI = {
     metaTransition: "Desenvolvimento de software com foco em backend",
     metaFocus: "Estudando JavaScript, TypeScript e Java",
     metaArchitecture: "Arquitetura: Integração e desenvolvimento de APIs",
-    metaProductivity: "IA & Produtividade: Codex, DeepSeek e OpenCode",
+    metaProductivity: "IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity · Agent IDE: Orca",
     terminalAria:
-      "Terminal ilustrativo com o nome de Victor, as linguagens que estuda (JavaScript, TypeScript e Java), os temas atuais (Arquitetura: Integração e desenvolvimento de APIs e IA & Produtividade: Codex, DeepSeek e OpenCode) e todos os projetos.",
+      "Terminal ilustrativo com o nome de Victor, as linguagens que estuda (JavaScript, TypeScript e Java), os temas atuais (Arquitetura: Integração e desenvolvimento de APIs, IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity e Agent IDE: Orca) e todos os projetos.",
     terminalTitle: "victor@dev — ~/portfolio",
     terminalName: "Victor Alves de Almeida",
     terminalFocusJs: "javascript",
@@ -54,12 +54,12 @@ export const ptUI = {
     terminalStudyingBefore: "> estudando ",
     terminalStudyingLanguages: "JavaScript, TypeScript e Java",
     terminalStudyingArchitecture: "· Arquitetura: Integração e desenvolvimento de APIs",
-    terminalStudyingProductivity: "· IA & Produtividade: Codex, DeepSeek e OpenCode",
+    terminalStudyingProductivity: "· IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity · IDE: Orca",
     rotorText: "APRENDIZADO NA PRÁTICA • BACKEND E DADOS •",
     focusLabel: "ESTUDANDO AGORA",
     focusTitle: "JavaScript, TypeScript e Java",
     focusSub:
-      "• Arquitetura: Integração e desenvolvimento de APIs\n• IA & Produtividade: Codex, DeepSeek e OpenCode",
+      "• Arquitetura: Integração e desenvolvimento de APIs\n• IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity\n• Agent IDE: Orca",
     stats: [
       { value: "10", label: "projetos selecionados" },
       { value: "50", label: "exercícios estruturados" },
@@ -158,7 +158,7 @@ export const ptUI = {
       "Costumo aprender construindo ferramentas pequenas. Quando encontro uma lacuna, escrevo testes primeiro, implemento aos poucos e registro as decisões no README. O pipeline ETL e a trilha pre-leetcode-js saíram desse processo.",
     pTcc: "No TCC, escrevi um guia para construir um servidor de controle parental. A pesquisa juntou infraestrutura, redes e decisões de configuração pensadas para quem usa o servidor.",
     pToday:
-      "Hoje estudo JavaScript, TypeScript e Java, com foco em Arquitetura: Integração e desenvolvimento de APIs e em IA & Produtividade: Codex, DeepSeek e OpenCode. Continuo usando Python e Spring Framework nos projetos e procuro manter o código legível, com mensagens de erro úteis e testes cobrindo os casos principais.",
+      "Hoje estudo JavaScript, TypeScript e Java, com foco em Arquitetura: Integração e desenvolvimento de APIs e em IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity, usando o Orca (Agent IDE) para trabalhar com agentes em paralelo. Continuo usando Python e Spring Framework nos projetos e procuro manter o código legível, com mensagens de erro úteis e testes cobrindo os casos principais.",
     educationLabel: "Formação e cursos",
     lattesLink: "Currículo Lattes",
     linkedinLink: "LinkedIn",
@@ -206,7 +206,7 @@ export const ptUI = {
       {
         label: "Estudando",
         title: "JavaScript, TypeScript e Java",
-        text: "Arquitetura: Integração e desenvolvimento de APIs · IA & Produtividade: Codex, DeepSeek e OpenCode",
+        text: "Arquitetura: Integração e desenvolvimento de APIs · IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity · Agent IDE: Orca",
       },
       {
         label: "Praticando",
@@ -233,7 +233,7 @@ export const ptUI = {
     groupAria: "Tecnologias de {name}",
     studyingTitle: "Em estudo agora",
     legend:
-      "em estudo agora: JavaScript, TypeScript e Java; Arquitetura: Integração e desenvolvimento de APIs; IA & Produtividade: Codex, DeepSeek e OpenCode. O restante aparece em projetos, desafios de curso ou no código deste portfólio.",
+      "em estudo agora: JavaScript, TypeScript e Java; Arquitetura: Integração e desenvolvimento de APIs; IA & Produtividade: Codex, DeepSeek, OpenCode e Antigravity; Agent IDE: Orca. O restante aparece em projetos, desafios de curso ou no código deste portfólio.",
     groups: [
       {
         title: "Linguagens",
@@ -286,6 +286,8 @@ export const ptUI = {
           { name: "AWS (fundamentos)", studying: false },
           { name: "VS Code", studying: false },
           { name: "IntelliJ IDEA", studying: false },
+          { name: "Orca (Agent IDE)", studying: true },
+          { name: "OpenCode", studying: true },
           { name: "Vitest", studying: false },
           { name: "ESLint", studying: false },
           { name: "Markdown", studying: false },
@@ -391,9 +393,9 @@ export const enUI: UI = {
     metaTransition: "Software development with a backend focus",
     metaFocus: "Studying JavaScript, TypeScript and Java",
     metaArchitecture: "Architecture: API integration and development",
-    metaProductivity: "AI & Productivity: Codex, DeepSeek and OpenCode",
+    metaProductivity: "AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity · Agent IDE: Orca",
     terminalAria:
-      "Illustrative terminal with Victor's name, the languages he studies (JavaScript, TypeScript and Java), current topics (Architecture: API integration and development and AI & Productivity: Codex, DeepSeek and OpenCode) and all projects.",
+      "Illustrative terminal with Victor's name, the languages he studies (JavaScript, TypeScript and Java), current topics (Architecture: API integration and development, AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity, and Agent IDE: Orca) and all projects.",
     terminalTitle: "victor@dev — ~/portfolio",
     terminalName: "Victor Alves de Almeida",
     terminalFocusJs: "javascript",
@@ -406,12 +408,12 @@ export const enUI: UI = {
     terminalStudyingBefore: "> studying ",
     terminalStudyingLanguages: "JavaScript, TypeScript and Java",
     terminalStudyingArchitecture: "· Architecture: API integration and development",
-    terminalStudyingProductivity: "· AI & Productivity: Codex, DeepSeek and OpenCode",
+    terminalStudyingProductivity: "· AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity · IDE: Orca",
     rotorText: "LEARNING BY DOING • BACKEND AND DATA •",
     focusLabel: "CURRENTLY STUDYING",
     focusTitle: "JavaScript, TypeScript and Java",
     focusSub:
-      "• Architecture: API integration and development\n• AI & Productivity: Codex, DeepSeek and OpenCode",
+      "• Architecture: API integration and development\n• AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity\n• Agent IDE: Orca",
     stats: [
       { value: "10", label: "selected projects" },
       { value: "50", label: "structured exercises" },
@@ -510,7 +512,7 @@ export const enUI: UI = {
       "I usually learn by building small tools. When I find a gap, I write tests first, implement in small steps and record decisions in the README. The ETL pipeline and the pre-leetcode-js track came out of that process.",
     pTcc: "For my capstone project, I wrote a guide to building a parental control server. The research combined infrastructure, networking and configuration choices made with the end user in mind.",
     pToday:
-      "Today I'm studying JavaScript, TypeScript and Java, focusing on Architecture: API integration and development and on AI & Productivity: Codex, DeepSeek and OpenCode. I keep using Python and Spring Framework in projects, and I try to keep code readable, with useful error messages and tests covering the main cases.",
+      "Today I'm studying JavaScript, TypeScript and Java, focusing on Architecture: API integration and development and on AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity, using Orca (Agent IDE) to work with parallel coding agents. I keep using Python and Spring Framework in projects, and I try to keep code readable, with useful error messages and tests covering the main cases.",
     educationLabel: "Education and courses",
     lattesLink: "Lattes CV",
     linkedinLink: "LinkedIn",
@@ -558,7 +560,7 @@ export const enUI: UI = {
       {
         label: "Studying",
         title: "JavaScript, TypeScript and Java",
-        text: "Architecture: API integration and development · AI & Productivity: Codex, DeepSeek and OpenCode",
+        text: "Architecture: API integration and development · AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity · Agent IDE: Orca",
       },
       {
         label: "Practicing",
@@ -585,7 +587,7 @@ export const enUI: UI = {
     groupAria: "Technologies in {name}",
     studyingTitle: "Currently studying",
     legend:
-      "currently studying: JavaScript, TypeScript and Java; Architecture: API integration and development; AI & Productivity: Codex, DeepSeek and OpenCode. The rest shows up in projects, course challenges or in this portfolio's own code.",
+      "currently studying: JavaScript, TypeScript and Java; Architecture: API integration and development; AI & Productivity: Codex, DeepSeek, OpenCode and Antigravity; Agent IDE: Orca. The rest shows up in projects, course challenges or in this portfolio's own code.",
     groups: [
       {
         title: "Languages",
@@ -638,6 +640,8 @@ export const enUI: UI = {
           { name: "AWS (fundamentals)", studying: false },
           { name: "VS Code", studying: false },
           { name: "IntelliJ IDEA", studying: false },
+          { name: "Orca (Agent IDE)", studying: true },
+          { name: "OpenCode", studying: true },
           { name: "Vitest", studying: false },
           { name: "ESLint", studying: false },
           { name: "Markdown", studying: false },

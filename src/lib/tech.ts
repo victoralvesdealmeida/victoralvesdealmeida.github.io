@@ -12,6 +12,9 @@ export const HIGHLIGHT_TECHS = [
   "Git",
   "VS Code",
   "IntelliJ IDEA",
+  "Orca",
+  "OpenCode",
+  "Antigravity",
   "Markdown",
 ] as const;
 
