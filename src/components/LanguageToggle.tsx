@@ -15,7 +15,7 @@ export default function LanguageToggle() {
       aria-label={label}
       title={label}
     >
-      <span className="lang-toggle__track" aria-hidden="true">
+      <span className={`lang-toggle__track ${locale === "en" ? "is-en" : ""}`} aria-hidden="true">
         <span
           className={`lang-toggle__option${locale === "pt" ? " is-active" : ""}`}
           lang="pt-BR"
@@ -25,6 +25,7 @@ export default function LanguageToggle() {
         <span className={`lang-toggle__option${locale === "en" ? " is-active" : ""}`} lang="en">
           EN
         </span>
+        <span className="lang-toggle__thumb" />
       </span>
     </button>
   );

@@ -144,6 +144,8 @@
 }
 
 .lang-toggle__track {
+  --lang-option-width: 40px;
+  position: relative;
   display: inline-flex;
   align-items: center;
   height: 32px;
@@ -162,10 +164,13 @@
 }
 
 .lang-toggle__option {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
+  width: var(--lang-option-width);
   height: 100%;
-  padding: 0 7px;
+  padding: 0;
   border-radius: 999px;
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -173,13 +178,31 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1;
-  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: color 0.3s ease;
 }
 
 .lang-toggle__option.is-active {
-  background: var(--color-accent);
   color: var(--text-on-accent);
+}
+
+.lang-toggle__thumb {
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: var(--lang-option-width);
+  height: 25px;
+  border-radius: 999px;
+  background: var(--color-accent);
   box-shadow: 0 0 12px var(--glow-accent-soft);
+  transform: translateY(-50%);
+  transition:
+    transform 0.34s cubic-bezier(0.3, 1.4, 0.5, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lang-toggle__track.is-en .lang-toggle__thumb {
+  transform: translateX(var(--lang-option-width)) translateY(-50%);
 }
 
 /* ------------------------------- Tema claro/escuro ------------------------ */
@@ -266,7 +289,9 @@
 .header-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  min-width: 158px;
   padding: 10px 15px;
   border: 1.5px solid var(--color-accent);
   border-radius: 999px;
@@ -463,8 +488,11 @@
     border-radius: 10px;
   }
 
+  .lang-toggle__track {
+    --lang-option-width: 34px;
+  }
+
   .lang-toggle__option {
-    padding-inline: 4px;
     font-size: 9px;
   }
 }

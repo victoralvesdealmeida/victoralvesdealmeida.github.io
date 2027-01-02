@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/data/projects";
 import { site } from "@/data/site";
 import { useI18n } from "@/i18n/useI18n";
-import { GitHubMark } from "./icons";
+import { GitHubMark, LinkedInMark } from "./icons";
 
 function TerminalLine({ command }: { command: string }) {
   return (
@@ -72,6 +72,16 @@ export default function Hero() {
             >
               <GitHubMark width={17} height={17} />
               GitHub
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <a
+              className="btn btn--ghost"
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <LinkedInMark width={16} height={16} />
+              LinkedIn
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
