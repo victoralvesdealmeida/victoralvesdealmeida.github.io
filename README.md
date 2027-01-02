@@ -57,7 +57,7 @@ Os links levam aos materiais de origem. Os cartões combinam projetos, exercíci
 | [Simulador de API](https://github.com/victoralvesdealmeida/Desafio-DIO-SimuladorAPI.java) | Simulador em Java para estudar padrões de projeto no terminal. |
 | [Redução de Custos com AWS](https://github.com/victoralvesdealmeida/Desafio-DIO-Reducao-dos-Custos-em-Farmacias-com-AWS) | Relatório de estudo sobre EC2, S3 e Cost Explorer. O documento credita a realização a Geovanna Gulia Bressani. |
 | [TypeScript Essencial](https://github.com/victoralvesdealmeida/typescript-essencial) | Primeiros estudos de tipagem e execução com Bun. |
-| [Atividades de Programação](https://github.com/victoralvesdealmeida/Atividades-de-Programacao) e [Operadores](https://github.com/victoralvesdealmeida/Atividade-DIO-Operadores-Litros-por-KM-) | Exercícios de lógica em JavaScript, Python e HTML e uma calculadora de custo de viagem. |
+| [Atividades de Programação](https://github.com/victoralvesdealmeida/Atividades-de-Programacao)<br>[Operadores](https://github.com/victoralvesdealmeida/Atividade-DIO-Operadores-Litros-por-KM-) | Exercícios de lógica em JavaScript, Python e HTML e uma calculadora de custo de viagem. |
 | [Mentor de Aprendizado](https://github.com/victoralvesdealmeida/Instrucoes-Para-IA-PROMPT-Para-Instrucoes-Para-IA-Avaliador-e-Mentor-de-Aprendizagem) | Modelo de prompt para orientar exercícios e revisão de respostas com IA. |
 
 > O cartão de Pré-LeetCode no site ainda usa a descrição em JavaScript. O README do repositório vinculado já apresenta a trilha em TypeScript.
